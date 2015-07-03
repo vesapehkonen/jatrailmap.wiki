@@ -6,7 +6,7 @@
 + [GET /logout](#logout)
 + [GET /newuser](#newuser)    
 + [POST /adduser](#adduser)
-+ [GET /login](#login)
++ [GET /login](#loginx)
 + [GET /trails/*](#trails)
 + [GET /gettrail](#gettrail)
 + [GET /images/*](#images)
@@ -80,7 +80,7 @@ Response
 
     {"status":"notok","msg":"Error Message"}
 
-**GET /login**
+**GET /login**<a name="loginx"></a>
 
 Request
 
@@ -277,68 +277,68 @@ Response
 
 ----------------------------------------------------------------
 
-DATABASE
+## Database
 
-users
-{
-        "_id" : ObjectId("557a5d53258163a6b9dca8bb"),
-        "city" : "Portland",
-        "country" : "USA",
-        "fullname" : "FirstName LastName",
-        "joindate" : "2015-06-02T18:24:01-07:00",
-        "password" : "pass",
-        "role" : "user",
-        "state" : "OR",
-        "username" : "user"
-}
+    users
+    {
+            "_id" : ObjectId("557a5d53258163a6b9dca8bb"),
+            "city" : "Portland",
+            "country" : "USA",
+            "fullname" : "FirstName LastName",
+            "joindate" : "2015-06-02T18:24:01-07:00",
+            "password" : "pass",
+            "role" : "user",
+            "state" : "OR",
+            "username" : "user"
+    }
 
-trails
-{
-        "userid" : ObjectId("557a5d53258163a6b9dca8bb"),
-        "access" : "public",
-        "date" : "2015-05-28T18:27:46-07:00",
-        "trailname" : "Trail name",
-        "location" : "Columbia River Gorge",
-        "description" : "Description",
-        "_id" : ObjectId("55909f15fc0a60ad133b1924")
-}
+    trails
+    {
+            "userid" : ObjectId("557a5d53258163a6b9dca8bb"),
+            "access" : "public",
+            "date" : "2015-05-28T18:27:46-07:00",
+            "trailname" : "Trail name",
+            "location" : "Columbia River Gorge",
+            "description" : "Description",
+            "_id" : ObjectId("55909f15fc0a60ad133b1924")
+    }
 
-locations
-{
-        "trailid" : ObjectId("558b83ea66f2625b38fa37e6"),
-        "timestamp" : "2015-05-24T20:26:07-07:00",
-        "loc" : {
-                "type" : "Point",
-                "coordinates" : [
-                        -123.78687875,
-                        45.50428427,
-                        78
-                ]
-        },
-        "_id" : ObjectId("558b83ea66f2625b38fa37f1")
-}
+    locations
+    {
+            "trailid" : ObjectId("558b83ea66f2625b38fa37e6"),
+            "timestamp" : "2015-05-24T20:26:07-07:00",
+            "loc" : {
+                    "type" : "Point",
+                    "coordinates" : [
+                            -123.78687875,
+                            45.50428427,
+                            78
+                    ]
+            },
+            "_id" : ObjectId("558b83ea66f2625b38fa37f1")
+    }
 
-pictures
-{
-        "trailid" : ObjectId("55909f15fc0a60ad133b1924"),
-        "imageid" : ObjectId("55909f16fc0a60ad133b1a27"),
-        "timestamp" : "2015-05-28T18:03:26-07:00",
-        "filename" : "img_20150628_180300.jpg",
-        "picturename" : "Picture name",
-        "description" : "Description",
-        "loc" : {
-                "type" : "Point",
-                "coordinates" : [
-                        -122.78984575,
-                        45.50201667,
-                        61
-                ]
-        },
-        "_id" : ObjectId("55909f16fc0a60ad133b1a28")
-}
+    pictures
+    {
+            "trailid" : ObjectId("55909f15fc0a60ad133b1924"),
+            "imageid" : ObjectId("55909f16fc0a60ad133b1a27"),
+            "timestamp" : "2015-05-28T18:03:26-07:00",
+            "filename" : "img_20150628_180300.jpg",
+            "picturename" : "Picture name",
+            "description" : "Description",
+            "loc" : {
+                    "type" : "Point",
+                    "coordinates" : [
+                            -122.78984575,
+                            45.50201667,
+                            61
+                    ]
+            },
+            "_id" : ObjectId("55909f16fc0a60ad133b1a28")
+    }
 
-images
-{
-    "_id": ObjectId("5588b3195f6b41b862f32e6b"),
-    img": base64EncodedImage
-}
+    images
+    {
+        "_id": ObjectId("5588b3195f6b41b862f32e6b"),
+        img": base64EncodedImage
+    }
