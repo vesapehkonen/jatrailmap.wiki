@@ -1,4 +1,4 @@
-# Welcome to the Just Another Trail Map wiki!
+Welcome to the Just Another Trail Map wiki!
 
 ## RESTful API
 
