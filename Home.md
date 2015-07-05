@@ -1,6 +1,18 @@
-Welcome to the Just Another Trail Map wiki!
+## Just Another Trail Map
 
-## RESTful API
+The Just Another Trail Map is a service, which allows users to track their trails using a mobile phone and upload them to a web-service, where the trails can be watch on a map. It also allows users take pictures using their mobile phone, which are also showed on the map.
+
+A web application consists a server and client. The server is implemented using JavaScript, Node.js, Experss, Jade and Mongo database, and it provides JSON REST API. The client uses a web browser and it is implemented using JavaScript and jQuery. It uses the Google Maps Api to show routes and picture points on the map. The web application is located in nodejs directory which includes folders:
+
+- routes, contains combinations of models and controllers
+- views, contains application views (Jade files)
+- public, contains client's JavaScript and style-sheet files
+
+Mobile application is implemented for a Android phone using Java and Android Studio. It records GPS coordinates of trails, and saves GPS coordinates for pictures, which have taken at that time, and uploads them to the server. The applications files are located in 'android' folder.
+
+----
+
+## REST API
 
 + [GET /](#main)
 + [GET /logout](#logout)
@@ -13,6 +25,8 @@ Welcome to the Just Another Trail Map wiki!
 + [POST /addtrail](#addtrail)
 
 **GET /**<a name="main"></a>
+
+Returns a main web page of service, which includes a list of trails. 
 
 Request
 
@@ -27,7 +41,11 @@ Response
 
     <!DOCTYPE html><html>......</html>
 
+-----
+
 **GET /logout**<a name="logout"></a>
+
+Clears the user name and password from cookies and returns a main web page.  
 
 Request
 
@@ -44,7 +62,11 @@ Response
 
     <!DOCTYPE html><html>......</html>
 
+-----
+
 **GET /newuser**<a name="newuser"></a>    
+
+Returns a web page, where a new user can register. 
 
 Request
 
@@ -58,12 +80,17 @@ Response
 
     <!DOCTYPE html><html>......</html>
 
+-----
+
 **POST /adduser**<a name="adduser"></a>
+
+Adds a new user to the database. The values are sent in the request body in the same format as the query string.
 
 Request
 
     POST /adduser HTTP/1.1
     Host: localhost:3000
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
     X-Requested-With: XMLHttpRequest
 
     username=newuser&password=newuserpass&fullname=FirstName+LastName&country=
@@ -80,7 +107,11 @@ Response
 
     {"status":"notok","msg":"Error Message"}
 
+-----
+
 **GET /login**<a name="loginx"></a>
+
+Compares the user name and password in the database to the user name and password given by a user. Returns a result and if the login was unsuccessful, the reason is also returned.
 
 Request
 
@@ -99,7 +130,11 @@ Response
 
     {"status":"ok"}
 
+-----
+
 **GET /trails/***<a name="trails"></a>
+
+Return a web page, which includes information of the requested trail. The request URL includes a trail identification, which is 24 character length HEX-string. 
 
 Request
 
@@ -113,9 +148,13 @@ Response
 
     <!DOCTYPE html><html>......</html>
 
+-----
+
 **GET /gettrail**<a name="gettrail"></a>
 
-Request
+Returns a JSON document, which includes all information about the requested trail including location points of the route and location points of pictures. The requested trail identification is send in a query string in the request.
+
+Request 
 
     GET /gettrail?id=55934dbfdcbc5f933a4e6fd7 HTTP/1.1
     Host: localhost:3000
@@ -190,7 +229,11 @@ Response
         }
     }
 
+-----
+
 **GET /images/***<a name="images"></a>
+
+Return a binary image. The request URL includes a image identification, which is 24 character length HEX-string.
 
 Request
 
@@ -205,12 +248,17 @@ Response
 
     binary-image-file
 
+-----
+
 **POST /addtrail**<a name="addtrail"></a>
+
+Adds a new trail to the database. The new trail is sent by as a JSON document in the request body. Returns a JSON document, which includes a trail identification of the new trail, if it was successful added to the database, otherwise it includes an error message. 
 
 Request
 
     POST /addtrail HTTP/1.1
     Host: localhost:3000
+    Content-Type: application/json; charset=utf-8
 
     {
         "newtrail": [
@@ -275,9 +323,11 @@ Response
 
     {"status":"ok","msg":"The new trail was successfully added to db.","trailid":"5595e73eb413c9207619f353"}
 
-----------------------------------------------------------------
+----
 
 ## Database
+
+The database is a Mongo database, where data is stored by in JSON documents. The database includes following document collections. Images are stored in the base64 format, all other data in the text format. The database accepts maximum 16 MB documents, so larger images are not stored. 
 
     users
     {
