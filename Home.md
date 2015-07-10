@@ -1,14 +1,25 @@
 ## Just Another Trail Map
 
-The Just Another Trail Map is a service, which allows users to track their trails using a mobile phone and upload them to a web-service, where the trails can be watch on a map. It also allows users take pictures using their mobile phone, which are also showed on the map.
+Just Another Trail Map is a service which allows users to track their trails
+using a mobile phone, then upload the trails to a web-service. The user can then
+view their trails on a map. The service also allows users to take photos using
+their mobile phone, these are also showed on the map.
 
-A web application consists a server and client. The server is implemented using JavaScript, Node.js, Experss, Jade and Mongo database, and it provides JSON REST API. The client uses a web browser and it is implemented using JavaScript and jQuery. It uses the Google Maps Api to show routes and picture points on the map. The web application is located in nodejs directory which includes folders:
+A web application consists of a server and a client. The server is implemented
+using: JavaScript, Node.js, Express, Jade and Mongo database, and it provides a
+JSON REST Api. The client uses a web browser and it is implemented using
+JavaScript and jQuery. It uses the Google Maps Api to show routes and picture
+points on the map. The web application is located in nodejs directory which
+includes the following folders:
 
-- routes, contains combinations of models and controllers
-- views, contains application views (Jade files)
-- public, contains client's JavaScript and style-sheet files
+- routes: contains combinations of models and controllers
+- views: contains application views (Jade files)
+- public: contains the client's JavaScript and style-sheet files
 
-Mobile application is implemented for a Android phone using Java and Android Studio. It records GPS coordinates of trails, and saves GPS coordinates for pictures, which have taken at that time, and uploads them to the server. The applications files are located in 'android' folder.
+The mobile application is implemented on an Android phone using Java and Android
+Studio. It records the GPS coordinates of trails, and saves the GPS coordinates
+for photos, which have been taken at that time, then uploads them to the server.
+The mobile application files are located in an android folder.
 
 ----
 
@@ -26,7 +37,7 @@ Mobile application is implemented for a Android phone using Java and Android Stu
 
 **GET /**<a name="main"></a>
 
-Returns a main web page of service, which includes a list of trails. 
+Returns a main web page of the service including a list of trails. 
 
 Request
 
@@ -134,7 +145,7 @@ Response
 
 **GET /trails/***<a name="trails"></a>
 
-Return a web page, which includes information of the requested trail. The request URL includes a trail identification, which is 24 character length HEX-string. 
+Return a web page which includes information of the requested trail. The request URL includes a trail identification, which is a 24 character long HEX-string. 
 
 Request
 
@@ -152,7 +163,7 @@ Response
 
 **GET /gettrail**<a name="gettrail"></a>
 
-Returns a JSON document, which includes all information about the requested trail including location points of the route and location points of pictures. The requested trail identification is send in a query string in the request.
+Returns a JSON document, which includes all information about the requested trail including location points on the route and the location points of photos. The requested trail identification is sent in a query string in the request.
 
 Request 
 
@@ -233,7 +244,7 @@ Response
 
 **GET /images/***<a name="images"></a>
 
-Return a binary image. The request URL includes a image identification, which is 24 character length HEX-string.
+Returns a binary image. The request URL includes a image identification, which is a 24 character long HEX-string.
 
 Request
 
@@ -252,7 +263,7 @@ Response
 
 **POST /addtrail**<a name="addtrail"></a>
 
-Adds a new trail to the database. The new trail is sent by as a JSON document in the request body. Returns a JSON document, which includes a trail identification of the new trail, if it was successful added to the database, otherwise it includes an error message. 
+Adds a new trail to the database. The new trail is sent as a JSON document in the request body. Returns a JSON document which includes a trail identification of the new trail, if it was successfully added to the database, otherwise it includes an error message. 
 
 Request
 
@@ -327,7 +338,7 @@ Response
 
 ## Database
 
-The database is a Mongo database, where data is stored by in JSON documents. The database includes following document collections. Images are stored in the base64 format, all other data in the text format. The database accepts maximum 16 MB documents, so larger images are not stored. 
+The database is a Mongo database, where data is stored in JSON documents. The database includes the following document collections. Images are stored in the base64 format, all other data is in text format. The database accepts a maximum of 16 MB of documents, so larger images are not stored. 
 
     users
     {
